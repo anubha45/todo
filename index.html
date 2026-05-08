@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+            <input id="inputvalue" type="text" placeholder="ENTER THE TASK">
+            <button id="createButton">ADD</button>
+    </div>          
+    <ul id="mainlist">
+    
+    </ul>        
+    <script>
+        const buttonref = document.getElementById('createButton');
+        const inputvalueref = document.getElementById('inputvalue');
+        const mainlistref = document.getElementById('mainlist');
+        
+        (async ()=>{
+                   fetch('https://api.freeapi.app/api/v1/public/quotes',{ method : 'GET'},)
+                   .then(response=>response.json())
+                   .then((data)=>{
+                    for(const obj of data.data.data){
+                        const li = document.createElement('li');
+                         li.addEventListener('click',function(){
+                            li.remove();
+                         })
+                        li.innerText = obj.content;
+                        mainlistref.appendChild(li);
+                    }
+                   });
+        })();
+
+        buttonref.addEventListener('click',function(){
+            const value = inputvalueref.value;
+        const li = document.createElement('li');
+        li.addEventListener('click',function(){
+            li.remove();
+        })
+        
+        li.innerText = value;
+        mainlistref.appendChild(li);
+        inputvalueref.value = null;
+        })
+    </script> 
+</body>
+</html>
